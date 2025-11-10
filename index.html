@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harold Attendance — Harold Edition</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- Top bar with brand and hamburger -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">HA</div>
+        <div class="brand-text">
+          <h1>Harold Attendance</h1>
+          <p class="muted">Harold Edition</p>
+        </div>
+      </div>
+
+      <!-- Hamburger menu -->
+      <div class="hamburger-wrap">
+        <button id="hamburgerBtn" class="hamburger" aria-expanded="false" aria-controls="hamburgerMenu" aria-label="Open menu">
+          ☰
+        </button>
+
+        <nav id="hamburgerMenu" class="hamburger-menu hidden" aria-hidden="true">
+          <ul>
+            <li><button id="menuReport">🧾 Generate Report</button></li>
+            <li><button id="menuMode">🌓 Toggle Light / Dark</button></li>
+            <li><button id="menuLogout">🚪 Logout</button></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- AUTH CONTAINER -->
+    <main class="main-grid">
+      <section id="authPanel" class="panel auth-panel">
+        <!-- LOGIN -->
+        <div id="loginForm" class="card">
+          <h2>Sign in</h2>
+          <input id="loginUser" type="text" placeholder="Username" autocomplete="username">
+          <div class="password-wrap">
+            <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+            <button class="toggle-pass" data-target="loginPass" aria-label="Toggle password">👁️</button>
+          </div>
+          <div class="row between">
+            <label><input id="rememberMe" type="checkbox"> Remember me</label>
+            <button id="forgotLink" class="link">Forgot?</button>
+          </div>
+          <button id="btnLogin" class="btn primary">Log in</button>
+          <p class="muted">No account? <button id="showSignup" class="link">Create account</button></p>
+        </div>
+
+        <!-- SIGNUP -->
+        <div id="signupForm" class="card hidden">
+          <h2>Create account</h2>
+          <input id="signupUser" type="text" placeholder="Username" autocomplete="username">
+          <div class="password-wrap">
+            <input id="signupPass" type="password" placeholder="Password" autocomplete="new-password">
+            <button class="toggle-pass" data-target="signupPass" aria-label="Toggle password">👁️</button>
+          </div>
+          <input id="signupQ" type="text" placeholder="Security question (e.g. Pet's name)">
+          <input id="signupA" type="text" placeholder="Answer">
+          <button id="btnSignup" class="btn primary">Create account</button>
+          <p class="muted">Have an account? <button id="showLogin" class="link">Sign in</button></p>
+        </div>
+
+        <!-- RESET -->
+        <div id="resetForm" class="card hidden">
+          <h2>Reset password</h2>
+          <input id="resetUser" type="text" placeholder="Username">
+          <button id="btnFindUser" class="btn ghost">Find</button>
+
+          <div id="resetQArea" class="hidden">
+            <p class="muted" id="resetQLabel"></p>
+            <input id="resetA" type="text" placeholder="Answer">
+            <div class="password-wrap">
+              <input id="resetNew" type="password" placeholder="New password">
+              <button class="toggle-pass" data-target="resetNew" aria-label="Toggle password">👁️</button>
+            </div>
+            <button id="btnReset" class="btn primary">Set new password</button>
+          </div>
+
+          <p class="muted"><button id="resetCancel" class="link">Back to login</button></p>
+        </div>
+      </section>
+
+      <!-- ATTENDANCE PANEL -->
+      <aside id="attendancePanel" class="panel attendance-panel hidden" aria-live="polite">
+        <div class="profile-row">
+          <div class="avatar" id="avatar">H</div>
+          <div class="profile-info">
+            <div id="profileName" class="strong">User</div>
+            <div id="sessionSummary" class="muted">0 sessions • 0h 0m</div>
+          </div>
+        </div>
+
+        <!-- Clock block -->
+        <div class="clock-block">
+          <div class="digital-clock">
+            <div id="digitalTime" class="digital-time">00:00:00</div>
+            <div id="digitalDate" class="muted">Jan 1, 1970</div>
+          </div>
+
+          <div class="analog-clock" role="img" aria-label="Analog clock">
+            <svg id="analogSVG" viewBox="0 0 200 200" class="clock-svg">
+              <circle cx="100" cy="100" r="96" class="clock-face"></circle>
+              <g id="ticks"></g>
+              <line id="hourHand" class="hand hour" x1="100" y1="100" x2="100" y2="60" stroke-linecap="round"></line>
+              <line id="minHand" class="hand min" x1="100" y1="100" x2="100" y2="44" stroke-linecap="round"></line>
+              <line id="secHand" class="hand sec" x1="100" y1="108" x2="100" y2="30" stroke-linecap="round"></line>
+              <circle cx="100" cy="100" r="6" class="center-dot"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button id="btnClockIn" class="btn primary">Clock In</button>
+          <button id="btnClockOut" class="btn ghost">Clock Out</button>
+        </div>
+
+        <div class="log-area">
+          <div class="log-header">
+            <h3>Attendance Log</h3>
+            <div class="muted">Local only • per-user</div>
+          </div>
+          <table class="log-table" aria-live="polite">
+            <thead>
+              <tr><th>#</th><th>Clock In</th><th>Clock Out</th><th>Duration</th></tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+
+        <div class="footer-actions">
+          <button id="exportCSV" class="btn ghost">Export CSV</button>
+          <button id="logoutBtnPanel" class="btn ghost">Logout</button>
+        </div>
+      </aside>
+    </main>
+
+  </div>
+</body>
+</html>
